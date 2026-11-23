@@ -1,13 +1,13 @@
 # Lab 05. Python SCA·SBOM·CVE 검사
 
-Lab 02의 Python 가상환경을 대상으로 소프트웨어 구성 분석(SCA)을 실습했다. 설치 패키지를 확인하고 Syft로 CycloneDX SBOM을 생성한 뒤 Grype로 알려진 취약점과 대조했다.
+Lab 02의 Python 가상환경에서 **설치 패키지 5개**를 확인했습니다. Syft로 생성한 CycloneDX SBOM을 Grype로 검사한 결과, **`pip 24.0`에 알려진 보안 권고 6건**이 매칭됐습니다.
 
 - 환경 및 도구 — Python 3.12 가상환경, pip 24.0, Syft 1.57.2, Grype 0.122.1
 - 검사 범위 — `labs/02-virtual-ecu/.venv/lib/python3.12/site-packages`
 
 ## 설치 패키지와 SBOM
 
-가상환경의 `pip freeze --all` 출력과 두 SBOM의 PyPI 패키지 이름과 버전이 일치했다. 설치 목록 원본은 로컬의 `evidence/20261120-054107/pip-list.txt`에 보관했고, 공개용 SBOM은 아래 검사 결과 표에 연결했다. `typing_extensions`는 SBOM에서 `typing-extensions`로 표기됐다.
+`pip freeze --all`과 두 SBOM의 설치 패키지 이름 및 버전이 일치했습니다. SBOM에서 `typing_extensions`는 `typing-extensions`로 표기됩니다.
 
 | 패키지 | 버전 |
 | --- | --- |
@@ -35,7 +35,7 @@ Lab 02의 Python 가상환경을 대상으로 소프트웨어 구성 분석(SCA)
 
 ## 재현 명령
 
-저장소 루트에서 일반 사용자 권한으로 실행한다. 위 가상환경과 Syft·Grype가 필요하며, Grype DB가 로컬에 없으면 다운로드 환경이 필요하다. 명령은 재현용이며 새 검사는 실행하지 않았다.
+저장소 루트에서 일반 사용자 권한으로 실행한다. 위 가상환경과 Syft·Grype가 필요하며, Grype DB가 로컬에 없으면 다운로드 환경이 필요하다.
 
 ```bash
 venv=labs/02-virtual-ecu/.venv

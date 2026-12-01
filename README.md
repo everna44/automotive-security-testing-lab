@@ -1,7 +1,7 @@
 # Automotive Security Testing Lab
 
 자동차 CAN 통신과 보안 테스트를 익히기 위해 진행한 개인 실습입니다. SocketCAN의 가상 CAN 환경에서 프레임과 소프트웨어 ECU 응답을 확인하고, 공개 CAN 로그와 Python 의존성을 분석했습니다.
-
+ 
 ## 완료한 실습
 
 | Lab | 무엇을 실습했나 | 확인한 결과 |
